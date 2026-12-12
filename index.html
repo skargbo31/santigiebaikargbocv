@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santigie Bai Kargbo — International CV &amp; Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              850: '#101d35',
+              900: '#0b1528',
+              950: '#060d19',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS for subtle animations, scrollbars, and executive print layout -->
+  <style>
+    /* Smooth theme transitions */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Active nav link indicator */
+    .nav-link.active {
+      color: #0d9488; /* teal-600 */
+      font-weight: 600;
+    }
+    .dark .nav-link.active {
+      color: #2dd4bf; /* teal-400 */
+    }
+
+    /* Custom subtle card hover elevation */
+    .cv-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .cv-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease forwards;
+    }
+
+    /* Executive Print Stylesheet (Triggers on window.print() / Save as PDF) */
+    @media print {
+      @page {
+        margin: 1.2cm;
+        size: A4 portrait;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5pt !important;
+        line-height: 1.45 !important;
+      }
+
+      /* Hide interactive UI controls during print */
+      .no-print,
+      nav,
+      #mobile-menu,
+      #toast-container,
+      #code-modal,
+      .filter-controls,
+      .expand-btn {
+        display: none !important;
+      }
+
+      /* Reset dark mode overrides for clean white paper printing */
+      .dark * {
+        background-color: transparent !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+
+      /* Ensure all collapsed experience details expand for print */
+      .role-details {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+
+      /* Ensure all filtered education rows show up for print */
+      .edu-row {
+        display: table-row !important;
+      }
+
+      /* Clean hero header for print */
+      #hero-header {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border-bottom: 2px solid #0f172a !important;
+        padding: 0 0 14px 0 !important;
+        margin-bottom: 16px !important;
+      }
+      #hero-header h1,
+      #hero-header p,
+      #hero-header a,
+      #hero-header span {
+        color: #0f172a !important;
+      }
+
+      /* Remove drop shadows and heavy borders */
+      .shadow-sm,
+      .shadow-md,
+      .shadow-lg,
+      .shadow-xl {
+        box-shadow: none !important;
+      }
+
+      section {
+        break-inside: avoid;
+        margin-bottom: 16px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      .cv-card {
+        border: 1px solid #cbd5e1 !important;
+        padding: 10px 14px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-teal-600 selection:text-white">
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <nav class="no-print sticky top-0 z-40 bg-white/90 dark:bg-navy-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand / Initials -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <span class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-teal-600 text-white font-bold text-sm flex items-center justify-center tracking-wider shadow-sm group-hover:bg-teal-600 transition-colors">
+            <img src="./bai prof outfit.png" alt="">
+          </span>
+          <span class="font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight">
+            Santigie Bai Kargbo
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#profile" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Profile</a>
+          <a href="#experience" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Experience</a>
+          <a href="#education" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Education</a>
+          <a href="#skills" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">Skills &amp; Languages</a>
+          <a href="#references" class="nav-link hover:text-teal-600 dark:hover:text-teal-400 transition-colors">References</a>
+        </div>
+
+        <!-- Action Buttons: Source Code, Theme Toggle, Print, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- View Raw Code Button -->
+          <button
+            id="open-code-btn"
+            type="button"
+            title="View & Copy Raw HTML/CSS/JS Source Code"
+            class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1.5 transition-colors"
+          >
+            <i class="fa-solid fa-code text-teal-600 dark:text-teal-400"></i>
+            <span class="hidden sm:inline">Source Code</span>
+          </button>
+
+          <!-- Dark / Light Theme Toggle -->
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle Dark or Light Mode"
+            title="Toggle Dark / Light Mode"
+            class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors"
+          >
+            <i id="theme-icon-dark" class="fa-solid fa-moon text-sm"></i>
+            <i id="theme-icon-light" class="fa-solid fa-sun text-sm text-amber-400 hidden"></i>
+          </button>
+
+          <!-- Print / Save PDF Button -->
+          <button
+            onclick="window.print()"
+            type="button"
+            class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition-colors"
+          >
+            <i class="fa-solid fa-print"></i>
+            <span>Print / PDF</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden p-2.5 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700"
+          >
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+      <a href="#profile" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Professional Profile</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Work Experience</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education &amp; Training</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Core Skills &amp; Languages</a>
+      <a href="#references" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">References</a>
+      <div class="pt-2">
+        <button
+          onclick="window.print()"
+          type="button"
+          class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-teal-600 text-white text-sm font-semibold"
+        >
+          <i class="fa-solid fa-print"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO / HEADER SECTION ==================== -->
+  <header id="top" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-navy-900 to-slate-800 text-white">
+    <!-- Subtle Decorative Background Grid -->
+    <div class="no-print absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#2dd4bf 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div id="hero-header" class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <!-- Left Identity Info -->
+        <div class="space-y-4">
+          <div class="no-print inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-medium">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            Available for Professional, Academic &amp; International Opportunities
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            SANTIGIE BAI KARGBO
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl font-medium text-teal-300">
+            Procurement &amp; Logistics Student <span class="text-slate-400 mx-1.5">|</span> Website Manager <span class="text-slate-400 mx-1.5">|</span> IT Tutor
+          </p>
+
+          <!-- Direct Contact Row -->
+          <div class="flex flex-wrap items-center gap-y-2.5 gap-x-6 pt-2 text-sm text-slate-200">
+            <span class="inline-flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-teal-400"></i>
+              <span>Freetown, Sierra Leone</span>
+            </span>
+
+            <a href="tel:+23279678114" class="inline-flex items-center gap-2 hover:text-teal-300 transition-colors">
+              <i class="fa-solid fa-phone text-teal-400"></i>
+              <span>+232 79 678 114</span>
+            </a>
+
+            <a href="mailto:skargbo31@gmail.com" class="inline-flex items-center gap-2 hover:text-teal-300 transition-colors">
+              <i class="fa-solid fa-envelope text-teal-400"></i>
+              <span>skargbo31@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Action Cluster -->
+        <div class="no-print flex flex-wrap sm:flex-nowrap lg:flex-col gap-3 shrink-0">
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm shadow-lg shadow-teal-950/40 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm backdrop-blur-sm transition-all cursor-pointer"
+          >
+            <i class="fa-regular fa-copy text-teal-300"></i>
+            <span>Copy Email Address</span>
+          </button>
+
+          <a
+            href="tel:+23279678114"
+            class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-slate-200 font-medium text-sm transition-all"
+          >
+            <i class="fa-solid fa-phone-volume text-teal-300"></i>
+            <span>Call +232 79 678 114</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CV CONTENT CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+
+    <!-- ==================== 1. PROFESSIONAL PROFILE ==================== -->
+    <section id="profile" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+          <i class="fa-solid fa-user-tie text-lg"></i>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Professional Profile
+          </h2>
+          <p class="no-print text-xs text-slate-500 dark:text-slate-400">Executive summary &amp; career focus</p>
+        </div>
+      </div>
+
+      <div class="cv-card bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm relative overflow-hidden">
+        <div class="no-print absolute left-0 top-0 bottom-0 w-1.5 bg-teal-600 dark:bg-teal-500"></div>
+        <p class="text-slate-700 dark:text-slate-200 text-base sm:text-lg leading-relaxed">
+          Motivated Procurement and Logistics student at Milton Margai Technical University with experience in website management, IT tutoring and database data entry. Combines digital skills with an interest in administration, information management and efficient operations. Adaptable, organised and keen to contribute to professional, academic and international opportunities.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WORK EXPERIENCE ==================== -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+            <i class="fa-solid fa-briefcase text-lg"></i>
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Work Experience
+            </h2>
+            <p class="no-print text-xs text-slate-500 dark:text-slate-400">Practical roles in web administration, IT instruction &amp; records management</p>
+          </div>
+        </div>
+
+        <!-- Interactive Role Filter & Expand Controls -->
+        <div class="filter-controls flex flex-wrap items-center gap-2">
+          <button type="button" data-exp-filter="all" class="exp-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-teal-600 dark:text-white transition-colors">
+            All Roles (3)
+          </button>
+          <button type="button" data-exp-filter="web" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition-colors">
+            Web &amp; Digital
+          </button>
+          <button type="button" data-exp-filter="education" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition-colors">
+            IT Training
+          </button>
+          <button type="button" data-exp-filter="data" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition-colors">
+            Database &amp; Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Timeline Wrapper -->
+      <div class="relative space-y-6 before:hidden sm:before:block sm:before:absolute sm:before:left-6 sm:before:top-4 sm:before:bottom-4 sm:before:w-0.5 sm:before:bg-slate-200 dark:sm:before:bg-slate-800">
+
+        <!-- Role 1: Website Manager | Send Me SL -->
+        <article data-category="web" class="exp-card cv-card relative sm:pl-16">
+          <!-- Timeline Dot -->
+          <div class="no-print hidden sm:flex absolute left-3.5 top-6 w-5 h-5 rounded-full bg-teal-600 border-4 border-slate-50 dark:border-navy-950 items-center justify-center shadow-sm"></div>
+
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                    Website Manager
+                  </h3>
+                  <span class="text-slate-400 font-normal">|</span>
+                  <span class="text-base font-semibold text-teal-700 dark:text-teal-400">
+                    Send Me SL
+                  </span>
+                </div>
+                <span class="no-print inline-block mt-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
+                  Web Administration &amp; Content Upkeep
+                </span>
+              </div>
+
+              <button
+                type="button"
+                aria-expanded="true"
+                class="expand-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                <span class="btn-label">Collapse</span>
+                <i class="fa-solid fa-chevron-up text-[10px] transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="role-details mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Managed website content and supported the day-to-day upkeep of the organisation’s online presence.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Helped keep website information organised, accurate and up to date.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Supported routine website administration and content-related tasks.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 2: IT Tutor | Orange Digital Centre -->
+        <article data-category="education" class="exp-card cv-card relative sm:pl-16">
+          <div class="no-print hidden sm:flex absolute left-3.5 top-6 w-5 h-5 rounded-full bg-teal-600 border-4 border-slate-50 dark:border-navy-950 items-center justify-center shadow-sm"></div>
+
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                    IT Tutor
+                  </h3>
+                  <span class="text-slate-400 font-normal">|</span>
+                  <span class="text-base font-semibold text-teal-700 dark:text-teal-400">
+                    Orange Digital Centre
+                  </span>
+                </div>
+                <span class="no-print inline-block mt-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60">
+                  Digital Skills Instruction &amp; Learner Support
+                </span>
+              </div>
+
+              <button
+                type="button"
+                aria-expanded="true"
+                class="expand-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                <span class="btn-label">Collapse</span>
+                <i class="fa-solid fa-chevron-up text-[10px] transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="role-details mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Supported learners in developing foundational information technology and digital skills.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Explained practical IT topics and guided learners through exercises and learning activities.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Provided basic assistance with computer-related learning challenges.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 3: Database Entry | National Civil Registration -->
+        <article data-category="data" class="exp-card cv-card relative sm:pl-16">
+          <div class="no-print hidden sm:flex absolute left-3.5 top-6 w-5 h-5 rounded-full bg-teal-600 border-4 border-slate-50 dark:border-navy-950 items-center justify-center shadow-sm"></div>
+
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                    Database Entry
+                  </h3>
+                  <span class="text-slate-400 font-normal">|</span>
+                  <span class="text-base font-semibold text-teal-700 dark:text-teal-400">
+                    National Civil Registration
+                  </span>
+                </div>
+                <span class="no-print inline-block mt-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                  Information Management &amp; Record Accuracy
+                </span>
+              </div>
+
+              <button
+                type="button"
+                aria-expanded="true"
+                class="expand-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                <span class="btn-label">Collapse</span>
+                <i class="fa-solid fa-chevron-up text-[10px] transition-transform"></i>
+              </button>
+            </div>
+
+            <div class="role-details mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Entered and updated database records with attention to accuracy and completeness.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Helped organise records and followed established procedures for handling registration information.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-circle-check text-teal-600 dark:text-teal-400 mt-1 text-xs shrink-0"></i>
+                  <span>Supported routine data-entry tasks while maintaining care and confidentiality.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. EDUCATION AND TRAINING ==================== -->
+    <section id="education" class="scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+            <i class="fa-solid fa-graduation-cap text-lg"></i>
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+              Education and Training
+            </h2>
+            <p class="no-print text-xs text-slate-500 dark:text-slate-400">Academic qualifications &amp; specialized technical certifications</p>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="filter-controls flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input
+              id="edu-search"
+              type="text"
+              placeholder="Search institution or programme..."
+              class="w-full sm:w-60 pl-8 pr-3 py-1.5 rounded-lg text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-edu-filter="all" class="edu-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-teal-600 transition-colors">
+              All (7)
+            </button>
+            <button type="button" data-edu-filter="higher" class="edu-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition-colors">
+              Higher &amp; Tech
+            </button>
+            <button type="button" data-edu-filter="school" class="edu-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-navy-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-teal-500 transition-colors">
+              School
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured Responsive Table & Timeline Card -->
+      <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <th class="py-3.5 px-5">Institution</th>
+                <th class="py-3.5 px-5">Qualification / Programme</th>
+                <th class="py-3.5 px-5 text-right whitespace-nowrap">Year</th>
+              </tr>
+            </thead>
+            <tbody id="edu-tbody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <!-- Entry 1 -->
+              <tr data-edu-type="higher" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  Milton Margai Technical University, Sierra Leone
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Currently studying Procurement and Logistics
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300">
+                    Current
+                  </span>
+                </td>
+              </tr>
+
+              <!-- Entry 2 -->
+              <tr data-edu-type="higher" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  America College of Science and Technology
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Associate Degree
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2020–2022
+                </td>
+              </tr>
+
+              <!-- Entry 3 -->
+              <tr data-edu-type="higher" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  Orange Digital Centre
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Full Stack Web Developer
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2022–2023
+                </td>
+              </tr>
+
+              <!-- Entry 4 -->
+              <tr data-edu-type="higher" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  White Dove Computers
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Microsoft Packages
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2019–2020
+                </td>
+              </tr>
+
+              <!-- Entry 5 -->
+              <tr data-edu-type="school" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  Methodist Boys High School
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  West African Senior School Certificate (WASSCE)
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2015–2019
+                </td>
+              </tr>
+
+              <!-- Entry 6 -->
+              <tr data-edu-type="school" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  Methodist Boys High School
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Basic Education Certificate Examination (BECE)
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2012–2015
+                </td>
+              </tr>
+
+              <!-- Entry 7 -->
+              <tr data-edu-type="school" class="edu-row hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">
+                  S.D.A. Primary School
+                </td>
+                <td class="py-4 px-5 text-slate-700 dark:text-slate-300">
+                  Primary School Leaving Certificate (NPSE)
+                </td>
+                <td class="py-4 px-5 text-right whitespace-nowrap font-mono text-xs text-slate-600 dark:text-slate-400">
+                  2006–2012
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty Search State Message -->
+        <div id="edu-empty-state" class="hidden py-8 px-5 text-center text-sm text-slate-500 dark:text-slate-400">
+          No matching education or training records found. Try clearing your search filter.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CORE SKILLS & LANGUAGES ==================== -->
+    <section id="skills" class="scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Core Skills (2 Columns Wide on Desktop) -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+              <i class="fa-solid fa-layer-group text-lg"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Core Skills
+              </h2>
+              <p class="no-print text-xs text-slate-500 dark:text-slate-400">Technical, administrative &amp; interpersonal competencies</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Skill 1 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Website administration and content updates
+              </span>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-chalkboard-user text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Basic IT instruction
+              </span>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-database text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Database data entry
+              </span>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-file-excel text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Microsoft Office applications
+              </span>
+            </div>
+
+            <!-- Skill 5 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-laptop-code text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Full-stack web development fundamentals
+              </span>
+            </div>
+
+            <!-- Skill 6 -->
+            <div class="cv-card flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-people-group text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Communication and teamwork
+              </span>
+            </div>
+
+            <!-- Skill 7 -->
+            <div class="cv-card sm:col-span-2 flex items-center gap-3.5 p-4 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-teal-500 dark:hover:border-teal-500">
+              <span class="w-9 h-9 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-list-check text-sm"></i>
+              </span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                Organisation and attention to detail
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Languages (1 Column Wide on Desktop) -->
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+              <i class="fa-solid fa-language text-lg"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+                Languages
+              </h2>
+              <p class="no-print text-xs text-slate-500 dark:text-slate-400">Spoken &amp; written communication</p>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <!-- Language 1: English -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-xs flex items-center justify-center">
+                  EN
+                </span>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">English</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Professional &amp; Academic</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300">
+                Fluent
+              </span>
+            </div>
+
+            <!-- Language 2: Krio -->
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-slate-800 dark:bg-slate-700 text-white font-bold text-xs flex items-center justify-center">
+                  KR
+                </span>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-sm">Krio</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Sierra Leone Lingua Franca</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300">
+                Native / Fluent
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. REFERENCES ==================== -->
+    <section id="references" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-xl bg-teal-600/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+          <i class="fa-solid fa-address-book text-lg"></i>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            References
+          </h2>
+          <p class="no-print text-xs text-slate-500 dark:text-slate-400">Professional &amp; academic referees available for verification</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Reference 1 -->
+        <div class="cv-card bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-400 font-bold text-sm flex items-center justify-center">
+                ZK
+              </span>
+              <span class="no-print text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                Government / Diplomatic
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Zainab Zitmatu Koroma
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Secretary, Ministry of Foreign Affairs
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+              Tel: 080713935
+            </span>
+            <a
+              href="tel:080713935"
+              class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors"
+            >
+              <i class="fa-solid fa-phone text-[11px]"></i>
+              <span>Call</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Reference 2 -->
+        <div class="cv-card bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-400 font-bold text-sm flex items-center justify-center">
+                MK
+              </span>
+              <span class="no-print text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                Judiciary / Legal
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Mohamed Johnny Kamara
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Clerk, Judiciary of Sierra Leone
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+              Tel: 077399472
+            </span>
+            <a
+              href="tel:077399472"
+              class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors"
+            >
+              <i class="fa-solid fa-phone text-[11px]"></i>
+              <span>Call</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Reference 3 -->
+        <div class="cv-card bg-white dark:bg-navy-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-teal-400 font-bold text-sm flex items-center justify-center">
+                MB
+              </span>
+              <span class="no-print text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                Technology / Training
+              </span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+              Mr Bundu
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Computer Instructor, Orange Digital Centre
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-xs font-mono font-medium text-slate-700 dark:text-slate-300">
+              Tel: 077745150
+            </span>
+            <a
+              href="tel:077745150"
+              class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors"
+            >
+              <i class="fa-solid fa-phone text-[11px]"></i>
+              <span>Call</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">SANTIGIE BAI KARGBO</span>
+        <span class="mx-2">&bull;</span>
+        <span>Freetown, Sierra Leone</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+23279678114" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">+232 79 678 114</a>
+        <span>&bull;</span>
+        <a href="mailto:skargbo31@gmail.com" class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">skargbo31@gmail.com</a>
+        <span>&bull;</span>
+        <button onclick="window.print()" type="button" class="text-teal-600 dark:text-teal-400 font-semibold hover:underline cursor-pointer">
+          Print CV
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== RAW SOURCE CODE MODAL ==================== -->
+  <div id="code-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-code text-teal-600 dark:text-teal-400"></i>
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+            Complete HTML / CSS / JavaScript Source Code
+          </h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="copy-source-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy All Code</span>
+          </button>
+          <button
+            id="close-code-btn"
+            type="button"
+            aria-label="Close Source Code Viewer"
+            class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Code Body -->
+      <div class="p-4 overflow-auto bg-slate-950 text-slate-100 font-mono text-xs leading-relaxed flex-1">
+        <pre id="raw-source-display" class="whitespace-pre-wrap break-words"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------
+      // 1. Toast Notification Helper
+      // -------------------------------------------------------------
+      const toastContainer = document.getElementById('toast-container');
+
+      function showToast(message, iconClass = 'fa-circle-check') {
+        const toast = document.createElement('div');
+        toast.className =
+          'toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 dark:border-teal-400/30';
+        toast.innerHTML = `<i class="fa-solid ${iconClass} text-teal-400 dark:text-white"></i><span>${message}</span>`;
+
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3000);
+      }
+
+      // -------------------------------------------------------------
+      // 2. Copy to Clipboard Helper (iFrame-safe fallback included)
+      // -------------------------------------------------------------
+      function copyTextToClipboard(text, successMsg) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            showToast(successMsg, 'fa-clipboard-check');
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'fa-clipboard-check'));
+          }
+        } catch (err) {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'fa-clipboard-check'));
+          }
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
+
+      // Copy Email Button
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          copyTextToClipboard('skargbo31@gmail.com', 'Copied email: skargbo31@gmail.com');
+        });
+      }
+
+      // -------------------------------------------------------------
+      // 3. Dark / Light Theme Toggle
+      // -------------------------------------------------------------
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const iconDark = document.getElementById('theme-icon-dark');
+      const iconLight = document.getElementById('theme-icon-light');
+      const htmlEl = document.documentElement;
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          htmlEl.classList.add('dark');
+          iconDark.classList.add('hidden');
+          iconLight.classList.remove('hidden');
+        } else {
+          htmlEl.classList.remove('dark');
+          iconLight.classList.add('hidden');
+          iconDark.classList.remove('hidden');
+        }
+      }
+
+      // Initialize theme from localStorage or system preference
+      const savedTheme = localStorage.getItem('sbk_cv_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(savedTheme === 'dark' || (!savedTheme && prefersDark));
+
+      themeToggleBtn.addEventListener('click', () => {
+        const willBeDark = !htmlEl.classList.contains('dark');
+        applyTheme(willBeDark);
+        localStorage.setItem('sbk_cv_theme', willBeDark ? 'dark' : 'light');
+        showToast(willBeDark ? 'Dark theme enabled' : 'Light theme enabled', willBeDark ? 'fa-moon' : 'fa-sun');
+      });
+
+      // -------------------------------------------------------------
+      // 4. Mobile Navigation Menu Toggle
+      // -------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // -------------------------------------------------------------
+      // 5. Work Experience Filter & Collapse/Expand Cards
+      // -------------------------------------------------------------
+      const expFilterBtns = document.querySelectorAll('.exp-filter-btn');
+      const expCards = document.querySelectorAll('.exp-card');
+
+      expFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-exp-filter');
+
+          // Update active button styles
+          expFilterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-teal-600');
+            b.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+          });
+          btn.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-teal-600');
+          btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+
+          // Filter cards
+          expCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Individual Role Expand / Collapse Toggle
+      const expandBtns = document.querySelectorAll('.expand-btn');
+      expandBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.exp-card');
+          const details = card.querySelector('.role-details');
+          const label = btn.querySelector('.btn-label');
+          const icon = btn.querySelector('i');
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+          if (isExpanded) {
+            details.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+            label.textContent = 'Expand';
+            icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+          } else {
+            details.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            label.textContent = 'Collapse';
+            icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+          }
+        });
+      });
+
+      // -------------------------------------------------------------
+      // 6. Education & Training Live Search + Category Filter
+      // -------------------------------------------------------------
+      const eduSearchInput = document.getElementById('edu-search');
+      const eduFilterBtns = document.querySelectorAll('.edu-filter-btn');
+      const eduRows = document.querySelectorAll('.edu-row');
+      const eduEmptyState = document.getElementById('edu-empty-state');
+      let currentEduCategory = 'all';
+
+      function filterEducation() {
+        const query = eduSearchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        eduRows.forEach((row) => {
+          const type = row.getAttribute('data-edu-type');
+          const text = row.textContent.toLowerCase();
+          const matchesCategory = currentEduCategory === 'all' || type === currentEduCategory;
+          const matchesSearch = text.includes(query);
+
+          if (matchesCategory && matchesSearch) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          eduEmptyState.classList.remove('hidden');
+        } else {
+          eduEmptyState.classList.add('hidden');
+        }
+      }
+
+      eduSearchInput.addEventListener('input', filterEducation);
+
+      eduFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentEduCategory = btn.getAttribute('data-edu-filter');
+
+          eduFilterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-teal-600');
+            b.classList.add('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+          });
+          btn.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-teal-600');
+          btn.classList.remove('bg-white', 'dark:bg-navy-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700');
+
+          filterEducation();
+        });
+      });
+
+      // -------------------------------------------------------------
+      // 7. Scroll Spy for Active Navigation Section Highlighting
+      // -------------------------------------------------------------
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function updateActiveNav() {
+        let currentId = '';
+        const scrollPosition = window.scrollY + 140;
+
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            currentId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentId}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // -------------------------------------------------------------
+      // 8. Raw Source Code Viewer Modal
+      // -------------------------------------------------------------
+      const codeModal = document.getElementById('code-modal');
+      const openCodeBtn = document.getElementById('open-code-btn');
+      const closeCodeBtn = document.getElementById('close-code-btn');
+      const copySourceBtn = document.getElementById('copy-source-btn');
+      const rawSourceDisplay = document.getElementById('raw-source-display');
+
+      openCodeBtn.addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        rawSourceDisplay.textContent = fullHtml;
+        codeModal.classList.remove('hidden');
+      });
+
+      closeCodeBtn.addEventListener('click', () => {
+        codeModal.classList.add('hidden');
+      });
+
+      codeModal.addEventListener('click', (e) => {
+        if (e.target === codeModal) {
+          codeModal.classList.add('hidden');
+        }
+      });
+
+      copySourceBtn.addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        copyTextToClipboard(fullHtml, 'Full HTML/CSS/JS source code copied!');
+      });
+    });
+  </script>
+</body>
+</html>
